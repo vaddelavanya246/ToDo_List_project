@@ -1,0 +1,46 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My To-Do List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <h1>My To-Do List Application</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter your task" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <h2>My Tasks</h2>
+
+    <ul>
+        {% for task in tasks %}
+            <li>
+                {{ task[1] }}
+
+                <a href="{{ url_for('complete_task', index=task[0]) }}">
+                    <button type="button">Complete</button>
+                </a>
+
+                <a href="{{ url_for('delete_task', index=task[0]) }}">
+                    <button type="button">Delete</button>
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <h2>Completed Tasks</h2>
+
+    <ul>
+        {% for task in completed_tasks %}
+            <li>{{ task[1] }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
+
